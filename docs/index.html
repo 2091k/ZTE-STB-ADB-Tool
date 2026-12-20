@@ -1,92 +1,387 @@
-<!doctype html><head><title>中兴随机码计算器</title><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style>body {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>中兴随机码计算器</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
             font-size: 14px;
             line-height: 1.42857143;
             color: #333333;
-            background-color: rgb(245, 240, 240);
+            background-color: #f5f0f0;
+            -webkit-text-size-adjust: 100%;
         }
 
-        a {
-            cursor: pointer;
-            color: rgb(34, 144, 240);
-        }
-
-        .bind {
+        .card {
+            width: 100%;
+            max-width: 340px;
+            padding: 22px 20px 18px;
+            background-color: #ffffff;
+            border: 1px solid #dcdfe6;
+            border-radius: 10px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
             text-align: center;
-
         }
 
-        .title {
-            margin: 30px 0px;
+        h1 {
+            margin: 0 0 8px;
             font-size: 20px;
-            width: inherit;
-            height: 35px;
+            line-height: 1.3;
+            font-weight: 600;
         }
 
-        .bind-form {
-            margin-top: 100px;
-            width: 300px;
-            background-color: #FFF;
-            border: 1px solid #DCDFE6;
-            padding: 20px;
-            display: inline-block;
+        .hint {
+            margin: 0 0 18px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #909399;
+            text-align: left;
         }
 
-        .form-bobdy {
+        .field {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        label {
             display: block;
-        }
-
-        .input-item {
-            width: 300px;
-            -webkit-appearance: none;
-            background-color: #FFF;
-            background-image: none;
-            border-radius: 4px;
-            border: 1px solid #DCDFE6;
-            -webkit-box-sizing: border-box;
-            box-sizing: border-box;
+            margin-bottom: 6px;
+            font-size: 12px;
             color: #606266;
-            display: inline-block;
-            font-size: inherit;
+        }
+
+        input {
+            width: 100%;
             height: 40px;
-            line-height: 40px;
-            outline: 0;
-            padding: 0 15px;
-        }
-
-        .button {
-            width: 300px;
-            display: inline-block;
-            line-height: 1;
-            white-space: nowrap;
-            cursor: pointer;
-            background-color: #409EFF;
-            border: 1px solid #DCDFE6;
-            border-color: #409EFF;
-            color: #fff;
-            -webkit-appearance: none;
-            text-align: center;
-            -webkit-box-sizing: border-box;
-            box-sizing: border-box;
-            outline: 0;
-            margin: 0;
-            -webkit-transition: .1s;
-            transition: .1s;
-            font-weight: 500;
-            padding: 12px 20px;
+            padding: 0 12px;
+            font-family: inherit;
             font-size: 14px;
+            color: #606266;
+            background-color: #ffffff;
+            border: 1px solid #dcdfe6;
             border-radius: 4px;
+            outline: 0;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: border-color 0.15s;
         }
 
-        .form-item {
-            margin-bottom: 20px !important;
-            line-height: 40px;
-            position: relative;
-        }</style><script defer="defer" src="hashcode.js"></script></head><body><div id="app"><div class="bind"><div class="bind-form"><div class="title">中兴随机码计算器</div><div class="form-item"><input id="mac" class="input-item" name="mac" placeholder="MAC"></div><div class="form-item"><input id="random" class="input-item" style="width: 300px;" name="random" placeholder="随机码"></div><div class="form-item"><input id="password" class="input-item" style="width: 300px;" name="password" placeholder="密码" readonly="readonly"></div><div class="form-item"><input class="button" type="submit" value="计算" onclick="hash()"></div><div class="form-item"><a href="https://github.com/wx1183618058/ZTE-STB-ADB-Tool">By：欲断魂</a></div></div></div></div><script src="hashcode.js"></script><script>function hash() {
-            mac = document.getElementById("mac").value;
-            random = document.getElementById("random").value;
-            console.log(mac, random);
-            password = hash_code(mac, random);
-            console.log(password)
-            document.getElementById("password").value = password
-        }</script></body>
+        input:focus {
+            border-color: #409eff;
+        }
+
+        input[readonly] {
+            color: #303133;
+            background-color: #f8f8f9;
+            letter-spacing: 0.5px;
+        }
+
+        button {
+            width: 100%;
+            height: 44px;
+            padding: 0;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #409eff;
+            border: 1px solid #409eff;
+            border-radius: 4px;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        button:active {
+            filter: brightness(0.95);
+        }
+
+        button.ghost {
+            height: 38px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #409eff;
+            background-color: #ffffff;
+        }
+
+        .tip {
+            min-height: 18px;
+            margin: -4px 0 10px;
+            font-size: 12px;
+            line-height: 18px;
+            color: #f56c6c;
+            text-align: left;
+        }
+
+        footer {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #c0c4cc;
+        }
+
+        footer a {
+            color: #909399;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #409eff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>中兴随机码计算器</h1>
+        <p class="hint">MAC 大写、12 位十六进制即可（冒号可省略）。随机码支持数字、C 开头、D 开头三种。</p>
+
+        <div class="field">
+            <label for="mac">MAC 地址</label>
+            <input id="mac" name="mac" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
+                spellcheck="false" placeholder="00:00:00:00:00:00">
+        </div>
+
+        <div class="field">
+            <label for="random">随机码</label>
+            <input id="random" name="random" type="text" autocomplete="off" autocapitalize="characters"
+                spellcheck="false" placeholder="D00000 / C12345 / 123456">
+        </div>
+
+        <p class="tip" id="tip"></p>
+
+        <div class="field">
+            <label for="password">计算结果</label>
+            <input id="password" name="password" type="text" readonly placeholder="点击「计算」生成">
+        </div>
+
+        <button id="calc" type="button">计算</button>
+        <button id="copy" class="ghost" type="button">复制结果</button>
+
+        <footer>
+            <a href="https://github.com/2091k/ZTE-STB-ADB-Tool" target="_blank" rel="noopener">GitHub 仓库</a>
+        </footer>
+    </div>
+
+    <script>
+        /* ---------- MD5（UTF-8） ---------- */
+        function md5(text) {
+            var bytes = new TextEncoder().encode(text);
+            var len = bytes.length;
+            var bitLen = len * 8;
+            var total = ((((len + 8) >> 6) + 1) << 6);
+            var buffer = new Uint8Array(total);
+            buffer.set(bytes);
+            buffer[len] = 0x80;
+
+            var view = new DataView(buffer.buffer);
+            view.setUint32(total - 8, bitLen >>> 0, true);
+            view.setUint32(total - 4, Math.floor(bitLen / 4294967296), true);
+
+            var K = new Int32Array(64);
+            for (var i = 0; i < 64; i++) {
+                K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+            }
+            var S = [
+                7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21
+            ];
+
+            var a0 = 0x67452301;
+            var b0 = 0xefcdab89;
+            var c0 = 0x98badcfe;
+            var d0 = 0x10325476;
+            var M = new Int32Array(16);
+
+            for (var off = 0; off < total; off += 64) {
+                for (var j = 0; j < 16; j++) {
+                    M[j] = view.getInt32(off + j * 4, true);
+                }
+                var A = a0;
+                var B = b0;
+                var C = c0;
+                var D = d0;
+                for (var k = 0; k < 64; k++) {
+                    var F, g;
+                    if (k < 16) {
+                        F = (B & C) | (~B & D);
+                        g = k;
+                    } else if (k < 32) {
+                        F = (D & B) | (~D & C);
+                        g = (5 * k + 1) % 16;
+                    } else if (k < 48) {
+                        F = B ^ C ^ D;
+                        g = (3 * k + 5) % 16;
+                    } else {
+                        F = C ^ (B | ~D);
+                        g = (7 * k) % 16;
+                    }
+                    F = (F + A + K[k] + M[g]) | 0;
+                    A = D;
+                    D = C;
+                    C = B;
+                    var s = S[(k >> 4) * 4 + (k % 4)];
+                    B = (B + ((F << s) | (F >>> (32 - s)))) | 0;
+                }
+                a0 = (a0 + A) | 0;
+                b0 = (b0 + B) | 0;
+                c0 = (c0 + C) | 0;
+                d0 = (d0 + D) | 0;
+            }
+
+            var hex = '';
+            var words = [a0, b0, c0, d0];
+            for (var w = 0; w < 4; w++) {
+                for (var b = 0; b < 4; b++) {
+                    var byte = (words[w] >>> (b * 8)) & 0xff;
+                    hex += (byte < 16 ? '0' : '') + byte.toString(16);
+                }
+            }
+            return hex;
+        }
+
+        /* ---------- 算号 ---------- */
+        function sum(msg) {
+            var rv = 0;
+            for (var idx = 0; idx < msg.length; idx++) {
+                rv = (rv * 31 + msg.charCodeAt(idx)) & 0xFFFFFFFF;
+            }
+            return (rv + (rv >> 31)) ^ (rv >> 31);
+        }
+
+        function hash_code(mac, random) {
+            var salt = Math.random().toString().substring(2, 6);
+            var chars = mac.split('');
+
+            switch (random.charAt(0)) {
+                case 'C':
+                    chars[2] = random.charAt(0);
+                    chars[5] = random.charAt(1);
+                    chars[8] = random.charAt(2);
+                    chars[11] = random.charAt(3);
+                    chars[14] = random.charAt(4);
+                    chars[16] = random.charAt(5);
+                    break;
+                case 'D':
+                    chars[2] = '@';
+                    chars[5] = 'd';
+                    chars[8] = 'a';
+                    chars[11] = '9';
+                    chars[14] = 'M';
+                    random += salt;
+                    break;
+                default:
+                    break;
+            }
+
+            var msg = 'open_ADB' + random + '@' + chars.join('') + 'ZTE_ENCRYPT';
+            var rv = sum(md5(msg).toUpperCase()).toString();
+
+            if (random.charAt(0) === 'D') {
+                rv = rv.substring(0, 2) + salt + rv.substring(2);
+            }
+            return rv;
+        }
+    </script>
+
+    <script>
+        (function () {
+            var macInput = document.getElementById('mac');
+            var randomInput = document.getElementById('random');
+            var resultInput = document.getElementById('password');
+            var tipBox = document.getElementById('tip');
+            var calcBtn = document.getElementById('calc');
+            var copyBtn = document.getElementById('copy');
+
+            function normalizeMac(raw) {
+                var cleaned = (raw || '').toUpperCase().replace(/[^0-9A-F:]/g, '');
+                var plain = cleaned.replace(/:/g, '');
+                if (plain.length === 12) {
+                    return plain.replace(/(.{2})(?=.)/g, '$1:');
+                }
+                return cleaned;
+            }
+
+            function showTip(text) {
+                tipBox.textContent = text || '';
+            }
+
+            function calculate() {
+                var mac = normalizeMac(macInput.value);
+                var random = (randomInput.value || '').trim().toUpperCase();
+
+                macInput.value = mac;
+                randomInput.value = random;
+
+                if (mac.length !== 17) {
+                    showTip('MAC 需要 12 位十六进制，例如 00:00:00:00:00:00');
+                    resultInput.value = '';
+                    return;
+                }
+                if (!random) {
+                    showTip('请输入随机码');
+                    resultInput.value = '';
+                    return;
+                }
+                if (random.charAt(0) === 'C' && random.length < 6) {
+                    showTip('C 开头的随机码需要 6 位，例如 C12345');
+                    resultInput.value = '';
+                    return;
+                }
+
+                showTip('');
+                resultInput.value = hash_code(mac, random);
+            }
+
+            calcBtn.addEventListener('click', calculate);
+
+            macInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    calculate();
+                }
+            });
+            randomInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    calculate();
+                }
+            });
+
+            copyBtn.addEventListener('click', function () {
+                var value = resultInput.value;
+                if (!value) {
+                    return;
+                }
+                var done = function () {
+                    copyBtn.textContent = '已复制';
+                    setTimeout(function () {
+                        copyBtn.textContent = '复制结果';
+                    }, 1200);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(value).then(done, function () {
+                        resultInput.select();
+                        document.execCommand('copy');
+                        done();
+                    });
+                } else {
+                    resultInput.select();
+                    document.execCommand('copy');
+                    done();
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
